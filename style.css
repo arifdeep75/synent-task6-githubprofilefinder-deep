@@ -1,0 +1,631 @@
+
+/* =========================================
+   1. RESET & VARIABLES
+========================================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --background: #0d1117;
+  --surface: #161b22;
+  --surface-light: #21262d;
+  --border: #30363d;
+
+  --text-primary: #f0f6fc;
+  --text-secondary: #8b949e;
+
+  --accent: #3fb950;
+  --accent-hover: #2ea043;
+
+  --danger: #f85149;
+
+  --radius: 14px;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--background);
+  color: var(--text-primary);
+  font-family: "Inter", sans-serif;
+  line-height: 1.6;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* =========================================
+   2. APP CONTAINER
+========================================= */
+
+.app-container {
+  width: min(1100px, calc(100% - 40px));
+  margin: 0 auto;
+}
+
+/* =========================================
+   3. HEADER
+========================================= */
+
+.header {
+  height: 82px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.logo-icon {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: var(--accent);
+  color: #07120a;
+  font-size: 23px;
+}
+
+.header-label {
+  color: var(--text-secondary);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+/* =========================================
+   4. HERO SECTION
+========================================= */
+
+.hero {
+  max-width: 760px;
+  margin: 95px auto 75px;
+  text-align: center;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 13px;
+  border: 1px solid var(--border);
+  border-radius: 30px;
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.hero h1 {
+  margin-top: 25px;
+  font-size: clamp(38px, 6vw, 64px);
+  line-height: 1.15;
+  letter-spacing: -2.5px;
+  font-weight: 800;
+}
+
+.hero h1 span {
+  color: var(--accent);
+}
+
+.hero-description {
+  max-width: 540px;
+  margin: 22px auto 32px;
+  color: var(--text-secondary);
+  font-size: 15px;
+}
+
+/* =========================================
+   5. SEARCH FORM
+========================================= */
+
+.search-form {
+  display: flex;
+  gap: 10px;
+  padding: 7px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.search-input-wrapper {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 14px;
+}
+
+.search-icon {
+  color: var(--text-secondary);
+  font-size: 25px;
+}
+
+.search-input-wrapper input {
+  width: 100%;
+  padding: 12px 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 14px;
+}
+
+.search-input-wrapper input::placeholder {
+  color: #6e7681;
+}
+
+.search-form button {
+  padding: 12px 22px;
+  border: none;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #07120a;
+  font-size: 13px;
+  font-weight: 700;
+  transition: 0.2s ease;
+}
+
+.search-form button:hover {
+  background: var(--accent-hover);
+}
+
+.search-form button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.search-hint {
+  margin-top: 16px;
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+.search-hint span {
+  color: var(--accent);
+  cursor: pointer;
+}
+
+/* =========================================
+   6. PROFILE SECTION
+========================================= */
+
+.profile-section {
+  margin-bottom: 75px;
+}
+
+.profile-card {
+  padding: 30px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.profile-top {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.avatar {
+  width: 110px;
+  height: 110px;
+  flex-shrink: 0;
+  border: 3px solid var(--border);
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.profile-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.profile-info h2 {
+  font-size: 25px;
+  font-weight: 700;
+}
+
+.profile-info > a {
+  color: var(--accent);
+  font-size: 14px;
+}
+
+.profile-info p {
+  margin-top: 10px;
+  color: var(--text-secondary);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.github-link {
+  flex-shrink: 0;
+  padding: 9px 15px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  transition: 0.2s ease;
+}
+
+.github-link:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* =========================================
+   7. PROFILE DETAILS
+========================================= */
+
+.profile-details {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin-top: 30px;
+  padding: 23px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.detail-item span {
+  color: var(--text-secondary);
+  font-size: 11px;
+}
+
+.detail-item p {
+  margin-top: 5px;
+  font-size: 13px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+/* =========================================
+   8. STATISTICS
+========================================= */
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  margin-top: 22px;
+}
+
+.stat-card {
+  padding: 17px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--background);
+}
+
+.stat-card span {
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+.stat-card h3 {
+  margin-top: 5px;
+  font-size: 25px;
+}
+
+/* =========================================
+   9. REPOSITORIES
+========================================= */
+
+.repositories-section {
+  margin-top: 40px;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.section-label {
+  color: var(--accent);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.section-heading h2 {
+  margin-top: 5px;
+  font-size: 23px;
+}
+
+.section-heading > span {
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+.repository-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+}
+
+.repository-card {
+  padding: 21px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  transition: 0.2s ease;
+}
+
+.repository-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.repository-name {
+  color: #58a6ff;
+  font-size: 15px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.repository-description {
+  min-height: 42px;
+  margin-top: 12px;
+  color: var(--text-secondary);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.repository-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-top: 18px;
+  color: var(--text-secondary);
+  font-size: 11px;
+}
+
+.repository-empty {
+  padding: 25px;
+  border: 1px dashed var(--border);
+  border-radius: 10px;
+  color: var(--text-secondary);
+  text-align: center;
+  font-size: 13px;
+}
+
+/* =========================================
+   10. LOADING STATE
+========================================= */
+
+.loading-state {
+  padding: 35px;
+  text-align: center;
+  color: var(--text-secondary);
+}
+
+.loader {
+  width: 35px;
+  height: 35px;
+  margin: 0 auto 15px;
+  border: 3px solid var(--border);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* =========================================
+   11. ERROR STATE
+========================================= */
+
+.error-state {
+  max-width: 500px;
+  margin: 0 auto 50px;
+  padding: 30px;
+  border: 1px solid rgba(248, 81, 73, 0.3);
+  border-radius: var(--radius);
+  background: rgba(248, 81, 73, 0.05);
+  text-align: center;
+}
+
+.error-icon {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 12px;
+  border-radius: 50%;
+  background: rgba(248, 81, 73, 0.15);
+  color: var(--danger);
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.error-state h2 {
+  font-size: 18px;
+}
+
+.error-state p {
+  margin-top: 8px;
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+/* =========================================
+   12. FOOTER
+========================================= */
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 25px 0;
+  border-top: 1px solid var(--border);
+  color: var(--text-secondary);
+  font-size: 11px;
+}
+
+.footer a {
+  color: var(--accent);
+}
+
+/* =========================================
+   13. UTILITIES
+========================================= */
+
+[hidden] {
+  display: none !important;
+}
+
+/* =========================================
+   14. RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 768px) {
+  .hero {
+    margin-top: 70px;
+  }
+
+  .profile-top {
+    flex-wrap: wrap;
+  }
+
+  .github-link {
+    margin-left: auto;
+  }
+
+  .profile-details {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .repository-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .app-container {
+    width: calc(100% - 28px);
+  }
+
+  .header {
+    height: 70px;
+  }
+
+  .header-label {
+    font-size: 8px;
+    letter-spacing: 0.8px;
+  }
+
+  .logo {
+    font-size: 17px;
+  }
+
+  .hero {
+    margin: 65px auto 55px;
+  }
+
+  .hero h1 {
+    letter-spacing: -1.5px;
+  }
+
+  .hero-description {
+    font-size: 13px;
+  }
+
+  .search-form {
+    flex-direction: column;
+  }
+
+  .search-input-wrapper {
+    min-height: 45px;
+  }
+
+  .search-form button {
+    width: 100%;
+  }
+
+  .profile-card {
+    padding: 20px;
+  }
+
+  .avatar {
+    width: 85px;
+    height: 85px;
+  }
+
+  .profile-info h2 {
+    font-size: 20px;
+  }
+
+  .profile-top {
+    gap: 15px;
+  }
+
+  .github-link {
+    margin-left: 0;
+  }
+
+  .profile-details {
+    gap: 15px;
+  }
+
+  .stats-grid {
+    gap: 8px;
+  }
+
+  .stat-card {
+    padding: 12px 9px;
+  }
+
+  .stat-card span {
+    font-size: 10px;
+  }
+
+  .stat-card h3 {
+    font-size: 20px;
+  }
+
+  .section-heading {
+    align-items: start;
+    flex-direction: column;
+  }
+
+  .footer {
+    flex-direction: column;
+    text-align: center;
+  }
+}
