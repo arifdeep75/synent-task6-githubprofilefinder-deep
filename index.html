@@ -1,0 +1,257 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <meta
+    name="description"
+    content="GitHub Profile Finder - Search GitHub users and explore their profiles and repositories."
+  />
+
+  <title>GitHub Profile Finder</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- JavaScript -->
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+
+  <div class="app-container">
+
+    <!-- Header -->
+    <header class="header">
+      <a href="#" class="logo">
+        <span class="logo-icon">⌘</span>
+        <span>GitFinder</span>
+      </a>
+
+      <span class="header-label">GITHUB PROFILE EXPLORER</span>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+
+      <!-- Hero Section -->
+      <section class="hero">
+
+        <span class="hero-badge">
+          <span class="status-dot"></span>
+          Explore GitHub
+        </span>
+
+        <h1>
+          Discover developers<br />
+          <span>around the world.</span>
+        </h1>
+
+        <p class="hero-description">
+          Search any GitHub username to explore their profile,
+          repositories, and developer activity.
+        </p>
+
+        <!-- Search Form -->
+        <form class="search-form" id="search-form">
+
+          <div class="search-input-wrapper">
+            <span class="search-icon">⌕</span>
+
+            <input
+              type="text"
+              id="username-input"
+              placeholder="Enter GitHub username..."
+              autocomplete="off"
+              aria-label="GitHub username"
+              required
+            />
+          </div>
+
+          <button type="submit" id="search-button">
+            Search Profile
+          </button>
+
+        </form>
+
+        <p class="search-hint">
+          Try searching: <span>torvalds</span>, <span>gaearon</span>,
+          <span>yyx990803</span>
+        </p>
+
+      </section>
+
+      <!-- Loading State -->
+      <section class="loading-state" id="loading-state" hidden>
+
+        <div class="loader"></div>
+
+        <p>Searching GitHub profile...</p>
+
+      </section>
+
+      <!-- Error State -->
+      <section class="error-state" id="error-state" hidden>
+
+        <div class="error-icon">!</div>
+
+        <h2 id="error-title">Something went wrong</h2>
+
+        <p id="error-message">
+          Please try again.
+        </p>
+
+      </section>
+
+      <!-- Profile Result -->
+      <section class="profile-section" id="profile-section" hidden>
+
+        <!-- Profile Card -->
+        <article class="profile-card">
+
+          <div class="profile-top">
+
+            <img
+              src=""
+              alt="GitHub user avatar"
+              class="avatar"
+              id="avatar"
+            />
+
+            <div class="profile-info">
+
+              <h2 id="name">User Name</h2>
+
+              <a
+                href="#"
+                id="username"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                @username
+              </a>
+
+              <p id="bio">User bio will appear here.</p>
+
+            </div>
+
+            <a
+              href="#"
+              id="github-link"
+              class="github-link"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              View GitHub ↗
+            </a>
+
+          </div>
+
+          <!-- Profile Details -->
+          <div class="profile-details">
+
+            <div class="detail-item" id="location-wrapper">
+              <span>Location</span>
+              <p id="location">Not available</p>
+            </div>
+
+            <div class="detail-item" id="company-wrapper">
+              <span>Company</span>
+              <p id="company">Not available</p>
+            </div>
+
+            <div class="detail-item" id="blog-wrapper">
+              <span>Website</span>
+              <p id="blog">Not available</p>
+            </div>
+
+            <div class="detail-item">
+              <span>Joined GitHub</span>
+              <p id="joined-date">Not available</p>
+            </div>
+
+          </div>
+
+          <!-- Statistics -->
+          <div class="stats-grid">
+
+            <div class="stat-card">
+              <span>Repositories</span>
+              <h3 id="repositories">0</h3>
+            </div>
+
+            <div class="stat-card">
+              <span>Followers</span>
+              <h3 id="followers">0</h3>
+            </div>
+
+            <div class="stat-card">
+              <span>Following</span>
+              <h3 id="following">0</h3>
+            </div>
+
+          </div>
+
+        </article>
+
+        <!-- Repository Section -->
+        <section class="repositories-section">
+
+          <div class="section-heading">
+
+            <div>
+              <span class="section-label">DEVELOPER WORK</span>
+              <h2>Popular Repositories</h2>
+            </div>
+
+            <span id="repository-count">0 repositories</span>
+
+          </div>
+
+          <div class="repository-grid" id="repository-grid">
+
+            <!-- Repository cards will be generated with JavaScript -->
+
+          </div>
+
+          <p class="repository-empty" id="repository-empty" hidden>
+            No public repositories found.
+          </p>
+
+        </section>
+
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+
+      <p>
+        Built with HTML, CSS & JavaScript.
+      </p>
+
+      <a
+        href="https://github.com"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Powered by GitHub API ↗
+      </a>
+
+    </footer>
+
+  </div>
+
+</body>
+</html>
